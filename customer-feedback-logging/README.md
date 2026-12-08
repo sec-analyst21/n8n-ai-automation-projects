@@ -1,4 +1,4 @@
-# Customer Feedback Logging (n8n, class project)
+# Customer Feedback Logging 
 
 **Problem:** Customer feedback gets lost when it is collected by hand.
 
