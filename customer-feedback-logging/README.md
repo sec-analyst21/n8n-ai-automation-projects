@@ -9,14 +9,17 @@
 ## Screenshots
 
 ### Workflow
-![Workflow](workflow.png)
+![Workflow](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/customer-feedback-logging/Workflow.png)
 
 ### Form
-![Form](form.png)
+![Form](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/customer-feedback-logging/Form.png)
 
-### Email
-![Email](email.png)
+### Email Alert1
+![Email](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/customer-feedback-logging/Email%20Alert%202.png)
+
+### Email Alert2
+![Email](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/customer-feedback-logging/Email%20Alert%201%20.png)
 
 ### Google Sheet
-![Google Sheet](sheet.png)
+![Google Sheet](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/customer-feedback-logging/Sheet.png)
 
