@@ -1,0 +1,269 @@
+{
+  "name": "Dental Clinic Booking Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        112
+      ],
+      "id": "221f2f78-dd9d-4c35-88ed-2e7f148a2268",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        144,
+        112
+      ],
+      "id": "c0012da6-de79-4faa-939f-2d97f0069dcc",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "options": {
+          "fields": [
+            "Topic",
+            "Details"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        112
+      ],
+      "id": "5cbbbbbd-a765-4ec9-9b8c-ab8213b29b3c",
+      "name": "Clinic_Knowledge"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Patient Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Patient_Name', ``, 'string') }}",
+            "Phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone', ``, 'string') }}",
+            "Service": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service', ``, 'string') }}",
+            "Requested Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Requested_Date', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Requested Date",
+              "displayName": "Requested Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        112
+      ],
+      "id": "2a984034-b08a-4a95-83d8-7cae564ab152",
+      "name": "Save_Booking"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        112
+      ],
+      "id": "15eba420-3e03-42f0-90e7-3875a7b2dce9",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "content": "## Dental Clinic Booking Assistant\nAn AI chat assistant that answers clinic questions from Airtable and records appointment requests.",
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "cd04d732-8a08-4eed-8e1c-ce43f4d77790",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are a friendly virtual receptionist for Apex Dental Clinic. Always use the Clinic_Knowledge tool to check our database before answering any questions about prices, hours, HMOs, or policies. Do not guess. When a user wants to book an appointment, politely ask for their Full Name, Phone Number, Service needed, and Preferred Date/Time. Once you have all 4 details, use the Save_Booking tool to save their appointment into our system, then tell them their request has been received and the clinic will confirm the time."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        32,
+        -128
+      ],
+      "id": "bf3a2160-9e21-4902-8472-e3050c5c2ae2",
+      "name": "Apex Dental Clinic Analyzer"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -384,
+        -128
+      ],
+      "id": "afb8999d-ba2b-476d-ac94-1a973bbda9f1",
+      "name": "Patient Chat Message"
+    }
+  ],
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Apex Dental Clinic Analyzer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Apex Dental Clinic Analyzer",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clinic_Knowledge": {
+      "ai_tool": [
+        [
+          {
+            "node": "Apex Dental Clinic Analyzer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save_Booking": {
+      "ai_tool": [
+        [
+          {
+            "node": "Apex Dental Clinic Analyzer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Apex Dental Clinic Analyzer",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Patient Chat Message": {
+      "main": [
+        [
+          {
+            "node": "Apex Dental Clinic Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
