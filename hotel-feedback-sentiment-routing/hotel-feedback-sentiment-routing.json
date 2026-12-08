@@ -1,0 +1,490 @@
+{
+  "name": "Hotel Feedback Sentiment Routing",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": " Hotel Guest Feedback Form",
+        "formDescription": "Thank you for visiting VINES Hotel. Please fill the required form below so we know how best to serve you next time.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Guest Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Purpose of Visit/Stay",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Overnight / Room Stay"
+                  },
+                  {
+                    "option": "Dining / Restaurant"
+                  },
+                  {
+                    "option": "Conference / Event"
+                  },
+                  {
+                    "option": "Spa / Pool / Gym"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Feedback",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -432,
+        16
+      ],
+      "id": "6f9ed50a-de5b-4b0c-854a-7ef11c257629",
+      "name": " Hotel Guest Feedback Form"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Data Generation').item.json['Email Address'] }}",
+        "subject": "=Thank you for visiting us! [Ref: {{ $('Data Generation').item.json['Feedback ID'].trim() }}]",
+        "message": "=<p>Dear {{ $('Data Generation').item.json['Guest Name'] }},</p>\n\n<p>Thank you so much for sharing your wonderful feedback about your recent visit ({{ $('Data Generation').item.json['Purpose of Visit/Stay'] }}). We are thrilled to hear you had a great experience.</p>\n\n<p>Our team works hard to make every visit memorable, and your kind words mean a lot to us. We look forward to welcoming you back soon!</p>\n\n<p>Warm regards,<br>Vines Guest Relations Team</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        -176
+      ],
+      "id": "0a206e7f-465c-4308-a61e-49ff25d7fcac",
+      "name": "'Positive Feedback' Response"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Data Generation').item.json['Email Address'] }}",
+        "subject": "=We received your feedback [Ref: {{ $('Data Generation').item.json['Feedback ID'].trim() }}]",
+        "message": "=<p>Dear {{ $('Data Generation').item.json['Guest Name'] }},</p>\n\n<p>Thank you for taking a moment to share your feedback about your recent visit ({{ $('Data Generation').item.json['Purpose of Visit/Stay'] }}). We appreciate your honesty and use every guest comment to improve our services.</p>\n\n<p>If there is anything we could have done to make your visit even better, please reply to this email. We hope to see you again soon!</p>\n\n<p>Best regards,<br>Vines Guest Relations Team</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        16
+      ],
+      "id": "693c140a-3646-466d-ac3c-85f5477147b0",
+      "name": "'Neutral Feedback' Response"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Data Generation').item.json['Managers Email'] }}",
+        "subject": "=URGENT: Negative Guest Feedback [Ref: {{ $('Data Generation').item.json['Feedback ID'].trim() }}]",
+        "emailType": "text",
+        "message": "=Hello Manager,\n\nA guest has submitted negative feedback that requires immediate attention. Here are the details:\n• Feedback ID: {{ $('Data Generation').item.json['Feedback ID'].trim() }} \n• Guest Name: {{ $('Data Generation').item.json['Guest Name'] }} \n• Guest Email: {{ $('Data Generation').item.json['Email Address'] }} \n• Purpose of Visit/Stay: {{ $('Data Generation').item.json['Purpose of Visit/Stay'] }} \n• Guest Feedback: \"{{ $('Data Generation').item.json.Feedback }}\"\n\nPlease follow up with the guest directly to resolve this issue.\n\nThank you.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        208
+      ],
+      "id": "3e1d53f6-4499-4d0a-8535-a504d61ecb84",
+      "name": "'Negative Feedback' Response"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Feedback ID": "={{ $('Data Generation').item.json['Feedback ID'] }}",
+            "Guest Name": "={{ $('Data Generation').item.json['Guest Name'] }}",
+            "Purpose of Visit/Stay": "={{ $('Data Generation').item.json['Purpose of Visit/Stay'] }}",
+            "Feedback": "={{ $('Data Generation').item.json.Feedback }}",
+            "Created At": "={{ $('Data Generation').item.json.submittedAt }}",
+            "Email Address": "={{ $('Data Generation').item.json['Email Address'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Feedback ID",
+              "displayName": "Feedback ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Guest Name",
+              "displayName": "Guest Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Purpose of Visit/Stay",
+              "displayName": "Purpose of Visit/Stay",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        16
+      ],
+      "id": "dbd12d40-1ec3-4e72-a86f-2861523241e8",
+      "name": "Stored Guests Feedback"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "66b9aa78-c84b-4453-ad72-c96178e76a30",
+              "name": "Feedback ID",
+              "value": "=FB-{{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b16030a5-41a7-4b10-ace2-ad66ba170dc7",
+              "name": "Managers Email",
+              "value": "manager@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -208,
+        16
+      ],
+      "id": "9b7d8e3a-9b13-4772-9b9e-375dbe67ab2f",
+      "name": "Data Generation"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Feedback }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are Vines hotel guest feedback analyzer. Read the guest's feedback and classify its overall sentiment. Reply with ONLY one exact word: Positive, Neutral, or Negative. Do not include punctuation or any other text."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        16,
+        16
+      ],
+      "id": "58654601-486d-4653-948d-84c2d5483a02",
+      "name": "VINES  Hotel Feedback Analyzer"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "Positive",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "1be9672b-f539-4d2a-947a-76daa0c587ab"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "953ead40-6bfe-4be1-85a8-710be62ea65a",
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "Neutral",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4d008125-9e71-4846-8829-f4d88e848f8d",
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "Negative",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        0
+      ],
+      "id": "704fd9bf-7eeb-414e-94dd-53a6c1f26ff2",
+      "name": "Feedback Router"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        88,
+        248
+      ],
+      "id": "0c7a3525-0972-49a0-922b-35e4d162ad05",
+      "name": "Groq"
+    },
+    {
+      "parameters": {
+        "content": "## Hotel Guest Feedback Workflow\nUses AI to classify guest feedback as positive, neutral or negative. Guests get a thank-you or acknowledgement email, the manager is alerted to complaints, and feedback is logged to Google Sheets.",
+        "height": 192,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "86cdeaee-2684-4af9-9ced-9290f20beeec",
+      "name": "Sticky Note"
+    }
+  ],
+  "connections": {
+    " Hotel Guest Feedback Form": {
+      "main": [
+        [
+          {
+            "node": "Data Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "'Positive Feedback' Response": {
+      "main": [
+        [
+          {
+            "node": "Stored Guests Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "'Neutral Feedback' Response": {
+      "main": [
+        [
+          {
+            "node": "Stored Guests Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "'Negative Feedback' Response": {
+      "main": [
+        [
+          {
+            "node": "Stored Guests Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Generation": {
+      "main": [
+        [
+          {
+            "node": "VINES  Hotel Feedback Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VINES  Hotel Feedback Analyzer": {
+      "main": [
+        [
+          {
+            "node": "Feedback Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Feedback Router": {
+      "main": [
+        [
+          {
+            "node": "'Positive Feedback' Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "'Neutral Feedback' Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "'Negative Feedback' Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "VINES  Hotel Feedback Analyzer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
