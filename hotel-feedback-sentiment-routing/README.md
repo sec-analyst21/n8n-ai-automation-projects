@@ -1,4 +1,4 @@
-# Hotel Guest Feedback Routing (n8n, class project)
+# Hotel Guest Feedback Routing
 
 **Problem:** A hotel needs to know quickly when a guest is unhappy.
 
@@ -9,14 +9,22 @@
 ## Screenshots
 
 ### Workflow
-![Workflow](workflow.png)
+![Workflow](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/hotel-feedback-sentiment-routing/Workflow.png)
 
 ### Form
-![Form](form.png)
-
-### Email
-![Email](email.png)
+![Form](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/hotel-feedback-sentiment-routing/Form.png)
 
 ### Google Sheet
-![Google Sheet](sheet.png)
+![Google Sheet](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/hotel-feedback-sentiment-routing/Sheet.png)
+
+### Email
+![Email](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/hotel-feedback-sentiment-routing/Positive%20Email%20Alert.png)
+
+### Email
+![Email](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/hotel-feedback-sentiment-routing/Neutral%20Email%20Alert.png)
+
+### Email
+![Email](https://github.com/sec-analyst21/n8n-ai-automation-projects/blob/main/hotel-feedback-sentiment-routing/Negative%20Email%20Alert.png)
+
+
 
