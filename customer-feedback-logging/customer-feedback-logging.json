@@ -1,0 +1,393 @@
+{
+  "name": "Customer Feedback Logging",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Customer Feedback Form",
+        "formDescription": "Please fill in the required fields and our team would get back to you.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Customer Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product Purchased"
+            },
+            {
+              "fieldLabel": "Rating",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  },
+                  {
+                    "option": "5"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Feedback Comments",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -2064,
+        -464
+      ],
+      "id": "67a56273-b451-4055-8b5c-65d3fed6d7ab",
+      "name": "Customer Feedback Form"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f114c81-fbd8-4661-8167-8fb18d2a31b1",
+              "name": "Feedback ID ",
+              "value": "=FB-{{$execution.id}}",
+              "type": "string"
+            },
+            {
+              "id": "2c856d7c-fda1-424d-8d03-ed7fa3f3d5e8",
+              "name": "Customer ID",
+              "value": "={{$json['Email Address'].toLowerCase().trim()}}",
+              "type": "string"
+            },
+            {
+              "id": "fe8c8668-af77-4935-9a6b-4a0e0034b08f",
+              "name": "=Feedback Source",
+              "value": "Website Form",
+              "type": "string"
+            },
+            {
+              "id": "80c411c1-afcc-4621-89d6-a27cea2c5157",
+              "name": "Feedback Status",
+              "value": "Received",
+              "type": "string"
+            },
+            {
+              "id": "947a6f6a-e14b-4c0c-a22a-0950e4fa00f7",
+              "name": "Created At",
+              "value": "={{$json.submittedAt}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1840,
+        -464
+      ],
+      "id": "98a7e786-d6f3-43b3-a0ec-970a3f71c3e1",
+      "name": "Data Processing"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "102c5e51-3502-4df2-9bef-ecb4d51d27b6",
+              "leftValue": "={{ $json['Rating (1–5)'] }}",
+              "rightValue": 4,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1392,
+        -464
+      ],
+      "id": "cc0fe053-51d7-4671-b1e7-3978bf3d6b95",
+      "name": "Conditional ( Rating >=4)"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REMOVED"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Feedback ID ": "={{ $json['Feedback ID '] }}",
+            "Customer ID": "={{ $json['Customer ID'] }}",
+            "Feedback Source": "={{ $json['Feedback Source'] }}",
+            "Feedback Status": "={{ $json['Feedback Status'] }}",
+            "Created At": "={{ $json['Created At'] }}",
+            "Customer Name": "={{ $json['Customer Name'] }}",
+            "Email Address": "={{ $json['Email Address'] }}",
+            "Product Purchased": "={{ $json['Product Purchased'] }}",
+            "Rating (1–5)": "={{ $json.Rating }}",
+            "Feedback Comments": "={{ $json['Feedback Comments'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Feedback ID ",
+              "displayName": "Feedback ID ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer ID",
+              "displayName": "Customer ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Source",
+              "displayName": "Feedback Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Status",
+              "displayName": "Feedback Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Purchased",
+              "displayName": "Product Purchased",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating (1–5)",
+              "displayName": "Rating (1–5)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Comments",
+              "displayName": "Feedback Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1616,
+        -464
+      ],
+      "id": "ece949b1-7ed2-472b-a559-0dabff3ae0e2",
+      "name": "Data Storage"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Data Processing').item.json['Email Address'] }}",
+        "subject": "Thank you for your feedback",
+        "emailType": "text",
+        "message": "=Dear {{ $('Data Processing').item.json['Customer Name'] }},\n\nThank you for your kind rating. We're glad you had a good experience and hope to serve you again.\n\nRegards,\nCustomer Support Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1168,
+        -560
+      ],
+      "id": "a6d708cb-0e4c-4603-91c3-397b18963662",
+      "name": "Thank You Email"
+    },
+    {
+      "parameters": {
+        "sendTo": "manager@example.com",
+        "subject": "Follow-up needed: low customer rating",
+        "emailType": "text",
+        "message": "=A customer left a low rating.  \n\nName: {{ $('Data Processing').item.json['Customer Name'] }} \nEmail: {{ $('Data Processing').item.json['Email Address'] }} \nRating: {{ $('Data Processing').item.json['Rating'] }} \nComment: {{ $('Data Processing').item.json['Feedback Comments'] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1168,
+        -368
+      ],
+      "id": "654f71ea-e2ce-4979-b7e9-ff95e871ab91",
+      "name": "Low Rating Alert"
+    },
+    {
+      "parameters": {
+        "content": "## Customer Feedback Workflow\nCollects feedback, logs it to Google Sheets, then thanks happy customers or alerts the team about low ratings.",
+        "height": 144,
+        "width": 528,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1776,
+        -640
+      ],
+      "typeVersion": 1,
+      "id": "78a13209-0ab8-4427-86a1-d005f9f08555",
+      "name": "Sticky Note"
+    }
+  ],
+  "connections": {
+    "Customer Feedback Form": {
+      "main": [
+        [
+          {
+            "node": "Data Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Processing": {
+      "main": [
+        [
+          {
+            "node": "Data Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Storage": {
+      "main": [
+        [
+          {
+            "node": "Conditional ( Rating >=4)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conditional ( Rating >=4)": {
+      "main": [
+        [
+          {
+            "node": "Thank You Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Low Rating Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
